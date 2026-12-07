@@ -228,13 +228,22 @@ export const certifications: Certification[] = [
 
 export const projects = [
   {
+    title: "Flujo de ventas semanal",
+    description:
+      "Automatiza la validación y el análisis de ventas de tres tiendas. GitHub Actions ejecuta el flujo cada semana o bajo demanda; Python procesa los archivos Excel en Docker y guarda un reporte HTML consolidado y por tienda en Google Drive.",
+    image: "/images/projects/flujo-ventas-semanal.png",
+    url: "https://github.com/riveracrist/FlujoVentasSemanal",
+    tags: ["Python", "Docker", "GitHub Actions", "Google Drive", "HTML"],
+    featured: true,
+  },
+  {
     title: "Tablero de control — Call Center",
     description:
       "Dashboard interactivo en R (Shiny y shinydashboard) para monitorear el rendimiento diario y evaluar métricas clave de representantes de servicio al cliente, incluyendo desempeño individual y elegibilidad para comisiones.",
     image: "/images/projects/tablero-call-center.png",
     url: "https://m8juuc-riveracrist.shinyapps.io/CallCenterMonitor/",
     tags: ["R", "Shiny", "Dashboard"],
-    featured: true,
+    featured: false,
   },
   // {
   //   title: "Calculadora de código de colores de resistores",
@@ -249,7 +258,7 @@ export const projects = [
     title: "Sitio Web ADSO",
     description:
       "Página web creada con Quarto para la tecnología de Análisis y Desarrollo de Software del SENA.",
-    image: "/images/projects/sitio-web-adso.webp",
+    image: "/images/projects/sitio-web-adso.png",
     url: "https://riveracrist.github.io/",
     tags: ["Quarto", "Markdown"],
     featured: false,
