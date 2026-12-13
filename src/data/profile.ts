@@ -237,6 +237,15 @@ export const projects = [
     featured: true,
   },
   {
+    title: "Auditor catálogo de productos",
+    description:
+      "Proyecto que desarrolla una herramienta de línea de comandos, ejecuta procesos de web scraping sobre el sitio de demostración Books to Scrape. Implementa una arquitectura desacoplada en la que el spider se encarga exclusivamente de extraer y almacenar el HTML de cada producto, mientras que el módulo de parsing procesa los archivos localmente, sin conexión, para identificar y extraer los campos de interés. Finalmente, genera un reporte de auditoría sobre la información recopilada.",
+    image: "/images/projects/web-scraping-books.png",
+    url: "https://github.com/riveracrist/ScrapyAuditorCatalogo",
+    tags: ["Python", "Scrapy", "GitHub Actions", "uv", "HTML"],
+    featured: false,
+  },
+  {
     title: "Tablero de control — Call Center",
     description:
       "Dashboard interactivo en R (Shiny y shinydashboard) para monitorear el rendimiento diario y evaluar métricas clave de representantes de servicio al cliente, incluyendo desempeño individual y elegibilidad para comisiones.",
