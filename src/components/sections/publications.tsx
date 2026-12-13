@@ -13,7 +13,7 @@ export function Publications({ posts }: { posts: PostMeta[] }) {
         <SectionHeading
           index="06"
           eyebrow="Publicaciones"
-          title={<span id="publicaciones-title">Artículos y escritos</span>}
+          title={<span id="publicaciones-title">Blog</span>}
           description="Reflexiones y guías sobre educación, tecnología y datos."
         />
         <RevealGroup className="grid gap-6 md:grid-cols-2">

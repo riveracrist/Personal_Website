@@ -73,9 +73,9 @@ export const skills = [
     items: ["Shiny", "shinydashboard", "ggplot2", "Power BI", "Scrapy",  "Tidyverse", "Pandas", "NumPy", "Matplotlib"],
   },
   { group: "Bases de datos", icon: "database", items: ["MySQL", "Diseño de bases de datos", "SQL"] },
-  { group: "Nube", icon: "cloud", items: ["Google Cloud", "Kubernetes (GKE)", "Arquitectura en la nube", "Azure"] },
+  { group: "Nube", icon: "cloud", items: ["Google Cloud", "Kubernetes (GKE)", "Azure"] },
   { group: "Hardware", icon: "cpu", items: ["Arduino", "Raspberry Pi", "Circuitos"] },
-  { group: "Herramientas", icon: "wrench", items: ["Git", "Quarto", "Markdown", "Databricks", "learnr", "Hermes"] },
+  { group: "Herramientas", icon: "wrench", items: ["Git", "GitHub Actions", "Databricks", "Docker", "Hermes"] },
 ] as const;
 
 /** Roles de liderazgo y apoyo registrados como actividades extracurriculares. */
@@ -239,10 +239,10 @@ export const projects = [
   {
     title: "Auditor catálogo de productos",
     description:
-      "Proyecto que desarrolla una herramienta de línea de comandos, ejecuta procesos de web scraping sobre el sitio de demostración Books to Scrape. Implementa una arquitectura desacoplada en la que el spider se encarga exclusivamente de extraer y almacenar el HTML de cada producto, mientras que el módulo de parsing procesa los archivos localmente, sin conexión, para identificar y extraer los campos de interés. Finalmente, genera un reporte de auditoría sobre la información recopilada.",
+      "Web scraping del sitio de demostración Books to Scrape. Arquitectura desacoplada,  el spider se encarga exclusivamente de extraer y almacenar el HTML de cada producto, el módulo de parsing procesa los archivos localmente, sin conexión, extrae los campos de interés. Finalmente, genera un reporte de auditoría sobre la información recopilada.",
     image: "/images/projects/web-scraping-books.png",
     url: "https://github.com/riveracrist/ScrapyAuditorCatalogo",
-    tags: ["Python", "Scrapy", "GitHub Actions", "uv", "HTML"],
+    tags: ["Python", "Scrapy", "GitHub Actions", "Webscraping", "HTML"],
     featured: false,
   },
   {
@@ -254,30 +254,21 @@ export const projects = [
     tags: ["R", "Shiny", "Dashboard"],
     featured: false,
   },
-  // {
-  //   title: "Calculadora de código de colores de resistores",
-  //   description:
-  //     "App alojada en Shiny Apps y creada con el paquete shinydashboard de R, que permite calcular el código de colores y el valor de resistencia de un resistor.",
-  //   image: "/images/projects/calculadora-resistores.webp",
-  //   url: "https://m8juuc-riveracrist.shinyapps.io/calculadora_resistores/",
-  //   tags: ["R", "Shinydashboard", "Circuitos"],
-  //   featured: false,
-  // },
   {
     title: "Sitio Web ADSO",
     description:
-      "Página web creada con Quarto para la tecnología de Análisis y Desarrollo de Software del SENA.",
+      "Sitio web GitHub page estático donde se presenta de forma general el rol del Analista y Desarrollador de Software y las tareas asociadas a esta profesión.",
     image: "/images/projects/sitio-web-adso.png",
     url: "https://riveracrist.github.io/",
-    tags: ["Quarto", "Markdown"],
+    tags: ["Astro", "Javascript", "CSS", "HTML"],
     featured: false,
   },
   {
     title: "Aqua sense — Tablero de riego con sensores",
-    description: "Tablero de datos que visualiza los datos capturados con sensores programados con Arduino.",
+    description: "Tablero en R Shiny para monitorear y analizar un sistema de riego automático. Muestra KPI, alertas configurables, series de tiempo, comparaciones históricas, estadística descriptiva, mapas de calor tipo calendario, análisis del consumo de agua y un **chatbot** que responde en español a partir de los datos.",
     image: "/images/projects/tablero-arduino.png",
     url: " https://m8juuc-riveracrist.shinyapps.io/aquasense-riego/",
-    tags: ["Arduino", "Flexdashboard", "R"],
+    tags: ["Arduino", "Shiny", "R"],
     featured: false,
   },
   {
@@ -289,15 +280,6 @@ export const projects = [
     tags: ["MySQL", "ggplot2", "Markdown"],
     featured: false,
   },
-  // {
-  //   title: "Cuestionario interactivo con learnr",
-  //   description:
-  //     "Ejemplo de cuestionario con el paquete learnr de R: herramienta para crear tutoriales interactivos o cuestionarios que se pueden publicar en shinyapps.",
-  //   image: "/images/projects/learnr.webp",
-  //   url: "https://m8juuc-riveracrist.shinyapps.io/Circuitos/",
-  //   tags: ["R", "learnr", "Educación"],
-  //   featured: false,
-  // },
 ];
 
 export const nav = [
