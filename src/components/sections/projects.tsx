@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/profile";
 import { SectionHeading } from "../section-heading";
-import { Reveal, RevealGroup, RevealItem } from "../reveal";
+import { Reveal } from "../reveal";
 import { GithubIcon } from "../icons";
 
 type Project = (typeof projects)[number];
@@ -59,6 +59,48 @@ function ProjectCard({ p, featured = false }: { p: Project; featured?: boolean }
   );
 }
 
+function ProjectTapeCard({ p, decorative = false }: { p: Project; decorative?: boolean }) {
+  return (
+    <article
+      role={decorative ? undefined : "listitem"}
+      aria-hidden={decorative || undefined}
+      className="project-tape-card card group relative isolate overflow-hidden"
+    >
+      <Image
+        src={p.image}
+        alt={decorative ? "" : `Captura del proyecto ${p.title}`}
+        fill
+        sizes="(min-width: 1024px) 24rem, 82vw"
+        className="object-cover object-top"
+      />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-bg/90 to-transparent" aria-hidden />
+      {decorative ? (
+        <h3 className="absolute inset-x-0 bottom-0 z-10 min-w-0 break-words p-5 font-display text-lg font-semibold tracking-tight text-fg sm:text-xl">
+          {p.title}
+        </h3>
+      ) : (
+        <a
+          href={p.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={p.title}
+          className="absolute inset-0 z-10 flex items-end p-5 focus-visible:z-30 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[-3px]"
+        >
+          <h3 className="min-w-0 break-words font-display text-lg font-semibold tracking-tight text-fg sm:text-xl">
+            {p.title}
+          </h3>
+          <span className="sr-only">(abre en una pestaña nueva)</span>
+        </a>
+      )}
+      <div className="project-tape-card__details pointer-events-none absolute inset-0 z-20 flex flex-col justify-end gap-3 overflow-y-auto bg-surface/85 p-5 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 motion-reduce:transition-none">
+        <h3 className="min-w-0 break-words font-display text-lg font-semibold leading-tight text-fg">{p.title}</h3>
+        <p className="text-sm leading-relaxed text-muted">{p.description}</p>
+        <Tags tags={p.tags} />
+      </div>
+    </article>
+  );
+}
+
 export function Projects() {
   const [featured, ...rest] = [...projects].sort((a, b) => Number(b.featured) - Number(a.featured));
   return (
@@ -73,35 +115,34 @@ export function Projects() {
         <Reveal className="mb-6">
           <ProjectCard p={featured} featured />
         </Reveal>
-        <RevealGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {rest.map((p) => (
-            <RevealItem key={p.title} className="h-full">
-              <ProjectCard p={p} />
-            </RevealItem>
-          ))}
-          <RevealItem className="h-full">
-            <a
-              href="https://github.com/riveracrist"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card group relative flex h-full min-h-64 flex-col justify-between overflow-hidden border-dashed p-7 transition-all duration-500 ease-out-expo hover:-translate-y-1.5 hover:border-solid hover:border-accent"
-            >
-              <span aria-hidden className="absolute -right-16 -top-16 size-48 rounded-full bg-[var(--glow)] blur-3xl transition-transform duration-700 group-hover:scale-150" />
-              <span className="relative grid size-12 place-items-center rounded-xl bg-fg text-bg transition-transform duration-500 ease-out-expo group-hover:rotate-[-8deg] group-hover:scale-110">
-                <GithubIcon className="size-6" />
-              </span>
-              <span className="relative">
-                <span className="block font-display text-xl font-semibold tracking-tight">Más en GitHub</span>
-                <span className="mt-2 block text-sm leading-relaxed text-muted">Explora otros repositorios y experimentos en mi perfil.</span>
-                <span className="mt-5 inline-flex items-center gap-1.5 font-mono text-sm text-accent">
-                  github.com/riveracrist
-                  <ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </span>
-              </span>
-              <span className="sr-only">(pestaña nueva)</span>
-            </a>
-          </RevealItem>
-        </RevealGroup>
+        <div className="projects-tape" role="region" aria-label="Más proyectos personales">
+          <div className="projects-tape-track">
+            <div className="projects-tape-group" role="list">
+              {rest.map((p) => <ProjectTapeCard key={p.title} p={p} />)}
+            </div>
+            <div className="projects-tape-group projects-tape-clone" aria-hidden="true">
+              {rest.map((p) => <ProjectTapeCard key={`${p.title}-clone`} p={p} decorative />)}
+            </div>
+          </div>
+        </div>
+        <Reveal className="mt-6">
+          <a
+            href="https://github.com/riveracrist"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-3 text-sm text-muted transition-colors hover:text-fg"
+          >
+            <span className="grid size-10 place-items-center rounded-full border border-border bg-surface text-fg">
+              <GithubIcon className="size-5" />
+            </span>
+            <span>
+              <span className="block font-display text-base font-semibold text-fg">Más en GitHub</span>
+              <span className="block">Explora otros repositorios y experimentos en mi perfil.</span>
+            </span>
+            <span className="sr-only">(abre en una pestaña nueva)</span>
+            <ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        </Reveal>
       </div>
     </section>
   );

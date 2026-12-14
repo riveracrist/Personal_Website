@@ -81,8 +81,8 @@ function OrbitVisual() {
 
       {/* Núcleo */}
       <div className="animate-float-slow absolute inset-[36%] grid place-items-center">
-        <span className="absolute inset-0 animate-pulse-ring rounded-[2rem] border-2 border-accent/40" />
-        <div className="relative grid size-full place-items-center rounded-[2rem] bg-gradient-to-br from-accent to-accent-2 font-display text-4xl font-bold text-white shadow-2xl shadow-accent/30 sm:text-5xl">
+        <span className="absolute inset-0 animate-pulse-ring rounded-full border-2 border-accent/40" />
+        <div className="relative grid size-full place-items-center rounded-full bg-gradient-to-br from-accent to-accent-2 font-display text-4xl font-bold text-white shadow-2xl shadow-accent/30 sm:text-5xl">
           {site.initials}
         </div>
       </div>

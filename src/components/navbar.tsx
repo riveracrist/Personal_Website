@@ -86,20 +86,35 @@ export function Navbar() {
           {nav.map((item) => {
             const isActive = active === item.id;
             return (
-              <li key={item.id} className="relative">
+              <li
+                key={item.id}
+                className="group/nav relative isolate"
+                onPointerMove={(event) => {
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+                  event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
+                }}
+              >
                 <Link
                   href={`/#${item.id}`}
                   aria-current={isActive ? "true" : undefined}
-                  className={`relative z-10 block rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                  className={`relative z-20 block rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
                     isActive ? "text-fg" : "text-muted hover:text-fg"
                   }`}
                 >
                   {item.label}
                 </Link>
+                <span
+                  aria-hidden
+                  className={`pointer-events-none absolute inset-0 z-10 rounded-full transition-opacity duration-300 motion-reduce:transition-none ${
+                    isActive ? "opacity-100" : "opacity-0 group-hover/nav:opacity-100 group-focus-within/nav:opacity-100"
+                  }`}
+                  style={{ background: "radial-gradient(150px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 65%)" }}
+                />
                 {isActive ? (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 rounded-full border border-border bg-surface-2"
+                    className="absolute inset-0 z-0 rounded-full border border-border bg-surface-2"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 ) : null}
