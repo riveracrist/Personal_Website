@@ -8,34 +8,34 @@
    Cambie aquí la paleta: todo el sitio la consume desde estas variables.
    ------------------------------------------------------------------ */
 :root {
-  --bg: #f6f7fb;
-  --surface: #ffffff;
-  --surface-2: #eef1f7;
-  --fg: #0b1220;
-  --muted: #475467;
-  --border: rgb(15 23 42 / 0.1);
-  --accent: #0369a1; /* azul señal  — 5.9:1 sobre blanco */
-  --accent-2: #6d28d9; /* violeta     — 7.1:1 sobre blanco */
-  --accent-fg: #ffffff; /* texto sobre botones de acento */
-  --accent-solid: #0369a1;
-  --glow: rgb(3 105 161 / 0.16);
-  --glow-2: rgb(109 40 217 / 0.12);
+  --bg: oklch(97% 0.009 155);
+  --surface: oklch(99% 0.004 155);
+  --surface-2: oklch(93.5% 0.017 155);
+  --fg: oklch(23% 0.024 180);
+  --muted: oklch(46% 0.025 180);
+  --border: oklch(36% 0.03 180 / 0.13);
+  --accent: oklch(47% 0.105 155);
+  --accent-2: oklch(52% 0.1 155);
+  --accent-fg: oklch(99% 0.004 155);
+  --accent-solid: oklch(47% 0.105 155);
+  --glow: oklch(47% 0.105 155 / 0.16);
+  --glow-2: oklch(52% 0.1 155 / 0.12);
   color-scheme: light;
 }
 
 .dark {
-  --bg: #070b14;
-  --surface: #0d1321;
-  --surface-2: #131a2b;
-  --fg: #e8edf6;
-  --muted: #9ba7bd;
-  --border: rgb(148 163 184 / 0.14);
-  --accent: #38bdf8;
-  --accent-2: #a78bfa;
-  --accent-fg: #04111f;
-  --accent-solid: #38bdf8;
-  --glow: rgb(56 189 248 / 0.18);
-  --glow-2: rgb(167 139 250 / 0.14);
+  --bg: oklch(13.5% 0.012 235);
+  --surface: oklch(17% 0.014 235);
+  --surface-2: oklch(21% 0.016 235);
+  --fg: oklch(95% 0.006 230);
+  --muted: oklch(72% 0.012 230);
+  --border: oklch(27% 0.014 235 / 0.8);
+  --accent: oklch(89% 0.19 126);
+  --accent-2: oklch(93% 0.17 126);
+  --accent-fg: oklch(19% 0.04 126);
+  --accent-solid: oklch(89% 0.19 126);
+  --glow: oklch(89% 0.19 126 / 0.18);
+  --glow-2: oklch(93% 0.17 126 / 0.14);
   color-scheme: dark;
 }
 
@@ -221,8 +221,48 @@
 .animate-marquee {
   animation: marquee 40s linear infinite;
 }
-.marquee:hover .animate-marquee {
+.projects-tape {
+  overflow-x: clip;
+}
+.projects-tape-track {
+  display: flex;
+  width: max-content;
+  animation: projects-tape-left 48s linear infinite;
+}
+.projects-tape:hover .projects-tape-track,
+.projects-tape:focus-within .projects-tape-track {
   animation-play-state: paused;
+}
+.projects-tape-group {
+  display: flex;
+  flex: none;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+.project-tape-card {
+  flex: 0 0 min(82vw, 24rem);
+  aspect-ratio: 4 / 3;
+  scroll-snap-align: start;
+}
+@keyframes projects-tape-left {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .projects-tape {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  .projects-tape-track {
+    animation: none;
+  }
+  .projects-tape-clone {
+    display: none;
+  }
+  .project-tape-card__details {
+    opacity: 1;
+  }
 }
 
 /* ------------------------------------------------------------------
